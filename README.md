@@ -163,7 +163,7 @@ The Streamlit application is intentionally minimal:
 
 ## AI Tooling Used
 
-AI-assisted development was used for:
+AI-assisted development was used using OpenAI GPT and Codex for:
 - architecture planning
 - prompt design
 - extraction scaffolding
