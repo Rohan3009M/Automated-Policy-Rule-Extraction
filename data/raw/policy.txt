@@ -1,0 +1,15 @@
+Section 2: Three Way Match
+
+2.1 Invoice amount must match PO amount
+2.2(c) Escalate if invoice exceeds PO by >= 10%
+
+- GSTIN must be valid
+- PAN must match GSTIN
+
+Section 4: Approval Matrix
+
+4.1 Up to INR 1L: auto-approve
+4.2 1L-10L: Dept Head
+4.3 10L-50L: Finance Controller
+4.4 Above 50L: CFO
+4.5 Watchlist vendors always require Dept Head approval regardless of amount

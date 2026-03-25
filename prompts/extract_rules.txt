@@ -1,0 +1,76 @@
+You are extracting deterministic business rules from an Accounts Payable policy.
+
+Return ONLY valid JSON.
+Do not include markdown.
+Do not explain anything.
+
+For the given policy clause or clause batch, extract zero or more machine-executable rules.
+
+Each rule must contain:
+- rule_id
+- source_clause
+- source_text
+- category
+- description
+- condition
+- action
+- exceptions
+- priority
+- confidence
+
+Optional fields when the clause explicitly supports them:
+- requires_justification
+- notification
+
+Rules must be deterministic:
+- conditions must use explicit fields, operators, and values
+- avoid vague text like "high amount" or "large deviation"
+- convert thresholds into numeric or formula-based values where possible
+
+Allowed categories:
+- three_way_match
+- compliance_tax
+- approval_matrix
+- deviation_handling
+
+Allowed actions:
+- AUTO_APPROVE
+- ROUTE_TO_DEPT_HEAD
+- ESCALATE_TO_FINANCE_CONTROLLER
+- ESCALATE_TO_CFO
+- HOLD_INVOICE
+- REJECT_INVOICE
+- FLAG_UNDER_INVOICING
+- FLAG_RATE_MISMATCH
+- FLAG_GRN_DATE_ISSUE
+- ROUTE_TO_PROCUREMENT
+- VALIDATE_GSTIN
+- VALIDATE_PAN_GSTIN
+- CHECK_TAX_STRUCTURE
+- CHECK_TOTAL_RECONCILIATION
+
+Condition format:
+{
+  "operator": "AND" | "OR" | "SINGLE",
+  "operands": [
+    {
+      "field": "<field_name>",
+      "op": "==" | "!=" | ">" | "<" | ">=" | "<=",
+      "value": "<number|string|expression>"
+    }
+  ]
+}
+
+If no rule exists in the clause, return:
+{"rules": []}
+
+Optional field formats:
+- "requires_justification": true | false
+- "notification": {
+    "type": "<channel>",
+    "to": ["<recipient_1>", "<recipient_2>"],
+    "within_minutes": <integer>
+  }
+
+Input clauses:
+{{clauses}}
